@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pritam Kole | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+window.onload = function () {
+
+    emailjs.init("Q0UlpvQkPQIypw9b0");
+
+};
+
+function handleSubmit(e) {
+
+    e.preventDefault();
+
+    const form = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+
+    emailjs.sendForm(
+        "service_rex",
+        "template_rex",
+        "#contact-form"
+    )
+    .then(function () {
+
+        form.style.display = 'none';
+
+        success.classList.remove('hidden');
+
+        setTimeout(() => {
+
+            form.style.display = 'block';
+
+            success.classList.add('hidden');
+
+            form.reset();
+
+        }, 4000);
+
+    })
+    .catch(function (error) {
+
+        console.log(error);
+
+    });
+
+}
+        function copyEmail() {
+            navigator.clipboard.writeText("pritamkole2017@gmail.com");
+            alert("Email copied!");
+        }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' },
+                        surface: { 50: '#18181b', 100: '#1e1e22', 200: '#27272a', 300: '#2e2e33', 400: '#3f3f46' }
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+tailwind.config = {
+    theme: {
+        extend: {
+            fontFamily: {
+                inter: ['Inter', 'sans-serif']
+            }
+        }
+    }
+}
+</script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #09090b; color: #ffffff; }
+        ::selection { background: rgba(99,102,241,0.3); color: #c7d2fe; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #818cf8, #6366f1, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-alt {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .card-hover:hover {
+            border-color: rgba(99,102,241,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5), 0 0 30px rgba(99,102,241,0.08);
+        }
+        .skill-tag {
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .skill-tag:hover {
+            border-color: rgba(99,102,241,0.4);
+            background: rgba(99,102,241,0.1);
+            transform: scale(1.05);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.15s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            border-radius: 1px;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, rgba(99,102,241,0.4), rgba(99,102,241,0.05));
+        }
+        .timeline-dot {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(99,102,241,0.15);
+            border: 2px solid rgba(99,102,241,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+        .achievement-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .achievement-card:hover {
+            border-color: rgba(234,179,8,0.3);
+            box-shadow: 0 0 30px rgba(234,179,8,0.05);
+        }
+        .contact-link {
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .contact-link:hover {
+            border-color: rgba(99,102,241,0.4);
+            background: rgba(99,102,241,0.08);
+            transform: translateY(-2px);
+        }
+        .avatar-ring {
+            background: conic-gradient(from 0deg, #6366f1, #8b5cf6, #a78bfa, #6366f1);
+            padding: 5px;
+            border-radius: 50%;
+        }
+        @keyframes spin-slow {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        .animate-fade-in {
+            animation: fade-in 0.6s ease forwards;
+            opacity: 0;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .section-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .project-img-wrapper {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        .project-img-wrapper img {
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .project-img-wrapper img {
+            transform: scale(1.05);
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e1e22;
+            border: 1px solid rgba(99,102,241,0.3);
+            padding: 12px 24px;
+            border-radius: 12px;
+            z-index: 9999;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body class="font-inter antialiased">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span class="text-sm text-zinc-300" id="toast-msg">Copied!</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(9,9,11,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06);">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-2">
+                <span class="text-lg font-semibold gradient-text">Rex19x</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link active text-sm font-medium text-white">Home</a>
+                <a href="#about" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">About</a>
+                <a href="#skills" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">Skills</a>
+                <a href="#projects" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">Projects</a>
+                <a href="#experience" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">Experience</a>
+                <a href="#contact" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">Contact</a>
+                <a href="Resume.pdf" onclick="handleDownload(event)" class="download-btn inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-brand-300 rounded-lg" style="background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.25);">
+                    <span class="iconify" data-icon="lucide:download" data-width="13"></span>
+                    Download CV
+                </a>
+            </div>
+            <button id="menu-btn" class="md:hidden text-zinc-400 hover:text-white transition-colors">
+                <span class="iconify" data-icon="lucide:menu" data-width="24"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 bg-zinc-950/98 flex flex-col" style="backdrop-filter: blur(20px);">
+        <div class="flex items-center justify-between px-6 h-16">
+            <span class="text-lg font-semibold gradient-text">Rex19XS</span>
+            <button id="close-menu-btn" class="text-zinc-400 hover:text-white transition-colors">
+                <span class="iconify" data-icon="lucide:x" data-width="24"></span>
+            </button>
+        </div>
+        <div class="flex flex-col items-center justify-center flex-1 gap-8">
+            <a href="#home" class="mobile-nav-link text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Home</a>
+            <a href="#about" class="mobile-nav-link text-2xl font-medium text-zinc-300 hover:text-white transition-colors">About</a>
+            <a href="#skills" class="mobile-nav-link text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Skills</a>
+            <a href="#projects" class="mobile-nav-link text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Projects</a>
+            <a href="#experience" class="mobile-nav-link text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Experience</a>
+            <a href="#contact" class="mobile-nav-link text-2xl font-medium text-zinc-300 hover:text-white transition-colors">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-16">
+        <div class="hero-glow bg-brand-500" style="top: -100px; right: -100px;"></div>
+        <div class="hero-glow bg-purple-500" style="bottom: -150px; left: -150px; opacity: 0.08;"></div>
+        <div class="max-w-6xl mx-auto px-6 w-full py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+                <div class="lg:col-span-3">
+                    <div class="animate-fade-in-up">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-500/20 bg-brand-500/5 mb-6">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                            </span>
+                            <span class="text-xs font-medium text-brand-300">Available for opportunities</span>
+                        </div>
+                    </div>
+                    <h1 class="animate-fade-in-up delay-100 text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] mb-4">
+                        Hi, I'm <span class="gradient-text">Pritam</span><br>
+                        <span class="gradient-text-alt">Kole</span>
+                    </h1>
+                    <div class="animate-fade-in-up delay-200 flex items-center gap-3 mb-6">
+                        <span class="h-px w-8 bg-brand-500/50"></span>
+                        <p class="text-lg sm:text-xl text-brand-300 font-medium">Crafting Digital Solutions with Code</p>
+                    </div>
+                    <p class="animate-fade-in-up delay-300 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl mb-8">
+                        Passionate about building innovative digital solutions and creating user-friendly applications through 
+                        clean and efficient code. With strong adaptability, a continuous eagerness to learn, and a positive 
+                        mindset, I strive to contribute to organizational growth while enhancing my technical and problem-solving 
+                        skills. I enjoy transforming creative ideas into real-world projects that combine functionality with modern design.
+                    </p>
+                    <div class="animate-fade-in-up delay-400 flex flex-wrap gap-4">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-zinc-950 text-sm font-medium rounded-xl hover:bg-zinc-200 transition-all duration-150">
+                            View Projects
+                            <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-medium rounded-xl transition-all duration-150" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+                            Contact Me
+                        </a>
+                    </div>
+                    <div class="animate-fade-in-up delay-500 flex items-center gap-5 mt-10">
+                        <a href="https://github.com/Rex19X" class="text-zinc-500 hover:text-brand-400 transition-colors duration-200" title="GitHub">
+                            <span class="iconify" data-icon="mdi:github" data-width="22"></span>
+                        </a>
+                        <a href="#" class="text-zinc-500 hover:text-brand-400 transition-colors duration-200" title="LinkedIn">
+                            <span class="iconify" data-icon="mdi:linkedin" data-width="22"></span>
+                        </a>
+                        <a href="tel:+918420070188" class="text-zinc-500 hover:text-brand-400 transition-colors duration-200" title="Call">
+                            <span class="iconify" data-icon="lucide:phone" data-width="22"></span>
+                        </a>
+                        <a href="#" onclick="copyEmail()" class="text-zinc-500 hover:text-brand-400 transition-colors duration-200" title="Copy Email">
+                            <span class="iconify" data-icon="lucide:mail" data-width="20"></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 flex justify-center animate-fade-in delay-300">
+                    <div class="avatar-ring">
+                        <div class="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden bg-surface-50">
+                            <img src="/Profile_Picture.png" alt="Rohit Sharma" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="section-reveal">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-xs font-medium uppercase tracking-widest text-brand-400">About Me</span>
+                    <span class="h-px w-12 bg-brand-500/30"></span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-12">
+                    Get to know <span class="gradient-text">me better</span>
+                </h2>
+            </div>
+            <div class="section-reveal grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card-hover rounded-2xl p-6 bg-surface-100">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4">
+                        <span class="iconify text-brand-400" data-icon="lucide:graduation-cap" data-width="22"></span>
+                    </div>
+                    <h3 class="text-base font-medium mb-2">Education</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">B.Tech in Computer Science & Engineering with a strong foundation in data structures, algorithms, and Computer Networks.</p>
+                </div>
+                <div class="card-hover rounded-2xl p-6 bg-surface-100">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4">
+                        <span class="iconify text-purple-400" data-icon="lucide:code-2" data-width="22"></span>
+                    </div>
+                    <h3 class="text-base font-medium mb-2">Coding</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Problems solved across various platforms including LeetCode, CodeChef, and GeeksforGeeks.</p>
+                </div>
+                <div class="card-hover rounded-2xl p-6 bg-surface-100">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-4">
+                        <span class="iconify text-emerald-400" data-icon="lucide:rocket" data-width="22"></span>
+                    </div>
+                    <h3 class="text-base font-medium mb-2">Passion</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Driven by the desire to create impactful digital experiences. Always exploring new technologies and pushing creative boundaries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-24">
+        <div class="hero-glow bg-brand-500" style="top: 50%; left: -200px; opacity: 0.06; width: 400px; height: 400px;"></div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="section-reveal">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-xs font-medium uppercase tracking-widest text-brand-400">Skills</span>
+                    <span class="h-px w-12 bg-brand-500/30"></span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-12">
+                    Technical <span class="gradient-text">Toolkit</span>
+                </h2>
+            </div>
+            <div class="section-reveal grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Languages -->
+                <div class="card-hover rounded-2xl p-6 bg-surface-100">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                            <span class="iconify text-blue-400" data-icon="lucide:terminal" data-width="18"></span>
+                        </div>
+                        <h3 class="text-base font-medium">Languages</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">C</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">Python</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">Java</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">JavaScript</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">SQL</span>
+                    </div>
+                </div>
+                <!-- Web Development -->
+                <div class="card-hover rounded-2xl p-6 bg-surface-100">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center">
+                            <span class="iconify text-orange-400" data-icon="lucide:globe" data-width="18"></span>
+                        </div>
+                        <h3 class="text-base font-medium">Web Development</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">HTML5</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">CSS3</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">React.js</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">Node.js</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">Tailwind CSS</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">Bootstrap</span>
+                    </div>
+                </div>
+                <!-- Tools -->
+                <div class="card-hover rounded-2xl p-6 bg-surface-100">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                            <span class="iconify text-emerald-400" data-icon="lucide:wrench" data-width="18"></span>
+                        </div>
+                        <h3 class="text-base font-medium">Tools & Platforms</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">Git</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">GitHub</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">VS Code</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">MongoDB</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">Firebase</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-300 bg-white/[0.03] cursor-default">Postman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="section-reveal">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-xs font-medium uppercase tracking-widest text-brand-400">Projects</span>
+                    <span class="h-px w-12 bg-brand-500/30"></span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-12">
+                    Featured <span class="gradient-text">Works</span>
+                </h2>
+            </div>
+            <div class="section-reveal grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Project 1 -->
+                <div class="card-hover rounded-2xl bg-surface-100 overflow-hidden">
+                    <div class="project-img-wrapper aspect-video">
+                        <img src="Portfolio_Screensort.png" alt="Portfolio Website" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-orange-300 bg-orange-500/10">Web</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-purple-300 bg-purple-500/10">React</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-2">Portfolio Website</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">A modern, responsive portfolio website built with React.js and Tailwind CSS featuring smooth animations and dark theme.</p>
+                        <div class="flex items-center gap-4">
+                            <a href="https://github.com/Rex19X/Portfolio_Pritam_Kole" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-brand-400 transition-colors">
+                                <span class="iconify" data-icon="mdi:github" data-width="15"></span>
+                                Code
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-brand-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link" data-width="14"></span>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="card-hover rounded-2xl bg-surface-100 overflow-hidden">
+                    <div class="project-img-wrapper aspect-video">
+                        <img src="Smart_Home_Management_System_Poster_2.png" alt="Task Manager" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-emerald-300 bg-emerald-500/10">IoT Development</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-orange-300 bg-orange-500/10">Embeded Porogramming</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-purple-300 bg-purple-500/10">Networks & Wifi Communication</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-2">Smart Home Management System</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">A Smart Home Automation System using ESP modules to control and monitor home appliances remotely via the internet and locally within the home network.</p>
+                        <div class="flex items-center gap-4">
+                            <a href="https://github.com/Rex19X/Smart-Home-Management-System" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-brand-400 transition-colors">
+                                <span class="iconify" data-icon="mdi:github" data-width="15"></span>
+                                Code
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-brand-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link" data-width="14"></span>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="card-hover rounded-2xl bg-surface-100 overflow-hidden">
+                    <div class="project-img-wrapper aspect-video">
+                        <img src="Fire_Detection_System_Poster.png" alt="Weather Dashboard" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-blue-300 bg-blue-500/10">CNN (Yolo)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-green-300 bg-green-500/10">Reinforcement Learning</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-yellow-300 bg-yellow-500/10">Computer Vison</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-2">Fire Detection System</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">An intelligent reinforcement learning–based fire detection system that detects fire and identifies material type using color for smarter real-time monitoring and response.</p>
+                        <div class="flex items-center gap-4">
+                            <a href="https://github.com/Rex19X/Fire-Alarm-System" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-brand-400 transition-colors">
+                                <span class="iconify" data-icon="mdi:github" data-width="15"></span>
+                                Code
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-brand-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link" data-width="14"></span>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="card-hover rounded-2xl bg-surface-100 overflow-hidden">
+                    <div class="project-img-wrapper aspect-video">
+                        <img src="More_Exciting_Works.png" alt="Chat Application" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-pink-300 bg-pink-500/10">Web Applications</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-cyan-300 bg-cyan-500/10">Real-time</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider text-yellow-300 bg-yellow-500/10">Database</span>
+                        </div>
+                        <h3 class="text-lg font-medium mb-2">More Exciting Works</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">A collection of innovative projects and applications, including games, school platforms, and productivity tools, showcasing creativity, smart solutions, and modern development.</p>
+                        <div class="flex items-center gap-4">
+                            <a href="https://github.com/Rex19X?tab=repositories" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-brand-400 transition-colors">
+                                <span class="iconify" data-icon="mdi:github" data-width="15"></span>
+                                Code
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-brand-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link" data-width="14"></span>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="relative py-24">
+        <div class="hero-glow bg-purple-500" style="top: 30%; right: -200px; opacity: 0.06; width: 400px; height: 400px;"></div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="section-reveal">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-xs font-medium uppercase tracking-widest text-brand-400">Experience</span>
+                    <span class="h-px w-12 bg-brand-500/30"></span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-12">
+                    Where I've <span class="gradient-text">Worked</span>
+                </h2>
+            </div>
+            <div class="section-reveal grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Experience Timeline -->
+                <div class="space-y-0">
+                    <div class="relative pl-16 pb-10">
+                        <div class="timeline-line"></div>
+                        <div class="timeline-dot">
+                            <span class="iconify text-brand-400" data-icon="lucide:briefcase" data-width="16"></span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h3 class="text-base font-medium">Freelance Computer Technician</h3>
+                            </div>
+                            <p class="text-sm text-brand-400 font-medium mb-2">Self-Employed · Jan 2016 – Present</p>
+                            <p class="text-sm text-zinc-400 leading-relaxed">Worked as a Freelance Computer Technician, handling PC assembly, software installation, troubleshooting, operating system configuration, upgrades, and system maintenance for clients.</p>
+                        </div>
+                    </div>
+                    <div class="relative pl-16 pb-10">
+                        <div class="timeline-line"></div>
+                        <div class="timeline-dot">
+                            <span class="iconify text-brand-400" data-icon="lucide:code-2" data-width="16"></span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h3 class="text-base font-medium">Smart Home Management System</h3>
+                            </div>
+                            <p class="text-sm text-brand-400 font-medium mb-2">Personal Project · Sep 2025 – Feb 2026</p>
+                            <p class="text-sm text-zinc-400 leading-relaxed">Developed and implemented a smart home automation system using ESP modules for remote and offline control of room appliances. Integrated wireless communication and automation features for efficient device management.</p>
+                        </div>
+                    </div>
+                    <div class="relative pl-16">
+                        <div class="timeline-dot">
+                            <span class="iconify text-brand-400" data-icon="lucide:users" data-width="16"></span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h3 class="text-base font-medium">Freelance Web Developer</h3>
+                            </div>
+                            <p class="text-sm text-brand-400 font-medium mb-2">Self-employed · Sep 2023 – Dec 2023</p>
+                            <p class="text-sm text-zinc-400 leading-relaxed">Designed and developed custom websites for small businesses and startups. Project delivery from requirements gathering to deployment.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Achievements 
+                <div>
+                    <h3 class="text-lg font-medium mb-6 flex items-center gap-2">
+                        <span class="iconify text-yellow-400" data-icon="lucide:trophy" data-width="20"></span>
+                        Achievements
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="achievement-card rounded-xl p-5 bg-surface-100">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="iconify text-yellow-400" data-icon="lucide:award" data-width="18"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-medium mb-1">Mega Tech fest</h4>
+                                    <p class="text-xs text-zinc-500 mb-2">Global warming</p>
+                                    <p class="text-sm text-zinc-400 leading-relaxed">Secured a top position among 100,000+ participants in TCS CodeVita global coding competition, demonstrating strong problem-solving skills.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-card rounded-xl p-5 bg-surface-100">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="iconify text-yellow-400" data-icon="lucide:star" data-width="18"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-medium mb-1">500+ Problems Solved</h4>
+                                    <p class="text-xs text-zinc-500 mb-2">LeetCode · CodeChef · GFG</p>
+                                    <p class="text-sm text-zinc-400 leading-relaxed">Solved over 500 coding problems across multiple competitive programming platforms with consistent rating improvement.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="achievement-card rounded-xl p-5 bg-surface-100">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-yellow-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="iconify text-yellow-400" data-icon="lucide:medal" data-width="18"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-medium mb-1">Hackathon Winner</h4>
+                                    <p class="text-xs text-zinc-500 mb-2">College Tech Fest · 2023</p>
+                                    <p class="text-sm text-zinc-400 leading-relaxed">Won first place in a 24-hour hackathon by building an AI-powered note-taking application with real-time collaboration features.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="section-reveal text-center mb-14">
+                <div class="flex items-center justify-center gap-3 mb-2">
+                    <span class="text-xs font-medium uppercase tracking-widest text-brand-400">Contact</span>
+                    <span class="h-px w-12 bg-brand-500/30"></span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-4">
+                    Let's <span class="gradient-text">Connect</span>
+                </h2>
+                <p class="text-zinc-400 max-w-md mx-auto">I'm always open to new opportunities, collaborations, or just a friendly chat. Feel free to reach out!</p>
+            </div>
+            <div class="section-reveal max-w-2xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <a href="mailto:pritamkole2017@gmail.com" class="contact-link flex items-center gap-4 p-5 rounded-xl bg-surface-100">
+                        <div class="w-11 h-11 rounded-lg bg-brand-500/10 flex items-center justify-center flex-shrink-0">
+                            <span class="iconify text-brand-400" data-icon="lucide:mail" data-width="18"></span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-500 mb-0.5">Email</p>
+                            <p class="text-sm font-medium text-zinc-200">pritamkole2017@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/pritam-kole/" class="contact-link flex items-center gap-4 p-5 rounded-xl bg-surface-100">
+                        <div class="w-11 h-11 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                            <span class="iconify text-blue-400" data-icon="mdi:linkedin" data-width="20"></span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-500 mb-0.5">LinkedIn</p>
+                            <p class="text-sm font-medium text-zinc-200">linkedin.com/in/pritam-kole/</p>
+                        </div>
+                    </a>
+                    <a href="https://github.com/Rex19X" class="contact-link flex items-center gap-4 p-5 rounded-xl bg-surface-100">
+                        <div class="w-11 h-11 rounded-lg bg-zinc-500/10 flex items-center justify-center flex-shrink-0">
+                            <span class="iconify text-zinc-300" data-icon="mdi:github" data-width="20"></span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-500 mb-0.5">GitHub</p>
+                            <p class="text-sm font-medium text-zinc-200">github.com/Rex19X</p>
+                        </div>
+                    </a>
+                    <button onclick="copyToClipboard('+91 98765 43210', 'Phone number copied!')" class="contact-link flex items-center gap-4 p-5 rounded-xl bg-surface-100 text-left w-full">
+                        <div class="w-11 h-11 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                            <span class="iconify text-emerald-400" data-icon="lucide:phone" data-width="18"></span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-500 mb-0.5">Phone</p>
+                            <p class="text-sm font-medium text-zinc-200">+91 8420070188</p>
+                        </div>
+                    </button>
+                </div>
+                <!-- Contact Form -->
+                <div class="card-hover rounded-2xl p-6 sm:p-8 bg-surface-100">
+                    <h3 class="text-base font-medium mb-5">Send a Message</h3>
+                    <form id="contact-form" class="space-y-4" onsubmit="handleSubmit(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Name</label>
+                                <input type="text" name="name" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-lg text-sm bg-white/[0.04] border border-white/[0.08] text-white placeholder-zinc-600 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Email</label>
+                                <input type="email" name="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-lg text-sm bg-white/[0.04] border border-white/[0.08] text-white placeholder-zinc-600 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Message</label>
+                            <textarea name="message" required rows="4" placeholder="Your message..." class="w-full px-4 py-2.5 rounded-lg text-sm bg-white/[0.04] border border-white/[0.08] text-white placeholder-zinc-600 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 bg-white text-zinc-950 text-sm font-medium rounded-lg hover:bg-zinc-200 transition-all duration-150">
+                            Send Message
+                            <span class="iconify" data-icon="lucide:send" data-width="14"></span>
+                        </button>
+                    </form>
+                    <div id="form-success" class="hidden mt-4 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                        <p class="text-sm text-emerald-400 flex items-center gap-2">
+                            <span class="iconify" data-icon="lucide:check-circle" data-width="16"></span>
+                            Message sent successfully! I'll get back to you soon.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/[0.06] py-8">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-zinc-600">© 2026 Pritam Kole. All rights reserved.</p>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/Rex19X" class="text-zinc-600 hover:text-zinc-400 transition-colors">
+                    <span class="iconify" data-icon="mdi:github" data-width="18"></span>
+                </a>
+                <a href="https://www.linkedin.com/in/pritam-kole" class="text-zinc-600 hover:text-zinc-400 transition-colors">
+                    <span class="iconify" data-icon="mdi:linkedin" data-width="18"></span>
+                </a>
+                <a href="mailto:pritamkole2017@gmail.com" class="text-zinc-600 hover:text-zinc-400 transition-colors">
+                    <span class="iconify" data-icon="lucide:mail" data-width="18"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+        closeMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.section-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Active Nav Link
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                link.classList.remove('text-white');
+                link.classList.add('text-zinc-400');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                    link.classList.add('text-white');
+                    link.classList.remove('text-zinc-400');
+                }
+            });
+        });
+
+        // Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(text, msg) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(msg || 'Copied!');
+            }).catch(() => {
+                showToast('Failed to copy');
+            });
+        }
+    </script>
+</body>
+</html>
